@@ -7,6 +7,7 @@ import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.net.http.HttpTimeoutException;
 import java.time.Duration;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ExecutionException;
@@ -59,15 +60,16 @@ final class GeminiClient {
     }
 
     JsonNode generate(String instructions, Object input, Map<String, Object> schema) {
-        return generate(instructions, input, schema, 4096);
+        return generate(instructions, input, schema, Map.of("maxOutputTokens", 4096));
     }
 
     JsonNode generateFeedback(String instructions, Object input, Map<String, Object> schema) {
-        return generate(instructions, input, schema, 768);
+        return generate(instructions, input, schema, Map.of("maxOutputTokens", 4096,
+                "thinkingConfig", Map.of("thinkingLevel", "MEDIUM")));
     }
 
     <T> T generateDraft(String instructions, Object input, Map<String, Object> schema, Function<JsonNode, T> validate) {
-        String body = requestBody(instructions, input, schema, 4096);
+        String body = requestBody(instructions, input, schema, Map.of("maxOutputTokens", 4096));
         long deadline = System.nanoTime() + DRAFT_TIMEOUT.toNanos();
         var models = draftFallback == null ? List.of(draftEndpoint, draftEndpoint)
                 : List.of(draftEndpoint, draftFallback, draftEndpoint);
@@ -97,8 +99,8 @@ final class GeminiClient {
     }
 
     private JsonNode generate(String instructions, Object input, Map<String, Object> schema,
-                              int maxOutputTokens) {
-        String body = requestBody(instructions, input, schema, maxOutputTokens);
+                              Map<String, Object> generationSettings) {
+        String body = requestBody(instructions, input, schema, generationSettings);
         long deadline = System.nanoTime() + TIMEOUT.toNanos();
         if (fallback != null) return generateWithAlternate(body, deadline);
         try {
@@ -186,14 +188,15 @@ final class GeminiClient {
         }
     }
 
-    private String requestBody(String instructions, Object input, Map<String, Object> schema, int maxOutputTokens) {
+    private String requestBody(String instructions, Object input, Map<String, Object> schema,
+                               Map<String, Object> generationSettings) {
+        var config = new HashMap<>(generationSettings);
+        config.put("responseMimeType", "application/json");
+        config.put("responseJsonSchema", schema);
         return json.writeValueAsString(Map.of(
                 "systemInstruction", content(instructions),
                 "contents", List.of(content(json.writeValueAsString(input))),
-                "generationConfig", Map.of(
-                        "responseMimeType", "application/json",
-                        "responseJsonSchema", schema,
-                        "maxOutputTokens", maxOutputTokens),
+                "generationConfig", config,
                 "store", false));
     }
 

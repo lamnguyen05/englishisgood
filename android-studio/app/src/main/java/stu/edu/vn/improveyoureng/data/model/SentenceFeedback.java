@@ -22,9 +22,11 @@ public final class SentenceFeedback {
 
     public static final class Issue {
         public final String fragment;
+        public final String type;
         public final String explanationVi;
 
-        public Issue(String fragment, String explanationVi) {
+        public Issue(String fragment, String type, String explanationVi) {
+            this.type = type;
             this.fragment = fragment;
             this.explanationVi = explanationVi;
         }

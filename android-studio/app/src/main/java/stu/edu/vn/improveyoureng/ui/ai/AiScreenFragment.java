@@ -185,7 +185,7 @@ public final class AiScreenFragment extends Fragment {
         if (feedback == null) return;
         text(view, R.id.ai_original, feedback.originalSentence);
         boolean hasErrors = !feedback.issues.isEmpty();
-        text(view, R.id.ai_status, getString(hasErrors ? R.string.ai_spelling_errors : R.string.ai_spelling_correct));
+        text(view, R.id.ai_status, getString(hasErrors ? R.string.ai_sentence_errors : R.string.ai_sentence_correct));
         view.findViewById(R.id.ai_correction).setVisibility(hasErrors ? View.VISIBLE : View.GONE);
         text(view, R.id.ai_suggested, feedback.suggestedSentence);
         text(view, R.id.ai_translation, feedback.translationVi);
@@ -193,8 +193,10 @@ public final class AiScreenFragment extends Fragment {
         LinearLayout issues = view.findViewById(R.id.ai_issue_list);
         for (var issue : feedback.issues) {
             View row = getLayoutInflater().inflate(R.layout.item_ai_issue, issues, false);
-            text(row, R.id.ai_issue_type, getString(R.string.ai_issue_fragment,
-                    getString(R.string.ai_spelling), issue.fragment));
+            int label = "GRAMMAR".equals(issue.type) ? R.string.ai_grammar
+                    : "WORD_USAGE".equals(issue.type) ? R.string.ai_word_usage : R.string.ai_spelling;
+            text(row, R.id.ai_issue_type, issue.fragment == null ? getString(label)
+                    : getString(R.string.ai_issue_fragment, getString(label), issue.fragment));
             text(row, R.id.ai_issue_explanation, issue.explanationVi);
             issues.addView(row);
         }

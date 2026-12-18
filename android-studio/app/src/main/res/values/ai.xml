@@ -11,11 +11,11 @@
     <string name="ai_example_develop" translatable="false">develop</string>
     <string name="ai_practice_tab">Luyện đặt câu</string>
     <string name="ai_practice_title">Luyện viết tiếng Anh</string>
-    <string name="ai_practice_intro">Viết một câu tiếng Anh bất kỳ để AI kiểm tra chính tả.</string>
+    <string name="ai_practice_intro">Viết một câu tiếng Anh bất kỳ để AI kiểm tra chính tả và ngữ pháp.</string>
     <string name="ai_sentence_prompt">Câu tiếng Anh của bạn</string>
     <string name="ai_sentence_hint">Nhập câu tiếng Anh</string>
     <string name="ai_sentence_limit">Tối đa 300 ký tự.</string>
-    <string name="ai_get_feedback">Kiểm tra chính tả</string>
+    <string name="ai_get_feedback">Kiểm tra câu</string>
     <string name="ai_waiting">Đang chờ phản hồi từ AI…</string>
     <string name="ai_notice">Nội dung AI là gợi ý học tập và có thể có sai sót.</string>
     <string name="ai_error_title">Chưa nhận được phản hồi</string>
@@ -34,7 +34,7 @@
     <string name="ai_saved">Đã lưu vào Sổ tay</string>
     <string name="ai_saving">Đang lưu…</string>
     <string name="ai_speak">Phát âm từ</string>
-    <string name="ai_feedback_title">Kết quả kiểm tra chính tả</string>
+    <string name="ai_feedback_title">Kết quả kiểm tra câu</string>
     <string name="ai_your_sentence">Câu của bạn</string>
     <string name="ai_suggested_sentence">Câu đã sửa</string>
     <string name="ai_issue_fragment">%1$s · %2$s</string>
@@ -43,8 +43,10 @@
     <string name="ai_edit_sentence">Sửa câu và thử lại</string>
     <string name="ai_another_sentence">Viết câu khác</string>
     <string name="ai_spelling">Chính tả</string>
-    <string name="ai_spelling_correct">Không phát hiện lỗi chính tả.</string>
-    <string name="ai_spelling_errors">Phát hiện lỗi chính tả.</string>
+    <string name="ai_grammar">Ngữ pháp</string>
+    <string name="ai_word_usage">Cách dùng từ</string>
+    <string name="ai_sentence_correct">Không phát hiện lỗi chính tả hoặc ngữ pháp.</string>
+    <string name="ai_sentence_errors">Phát hiện lỗi trong câu.</string>
     <string name="ai_source_label">Từ AI</string>
     <string name="ai_remove">Bỏ lưu</string>
     <string name="ai_removing">Đang bỏ lưu…</string>

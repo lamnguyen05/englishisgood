@@ -34,8 +34,13 @@ public final class RemoteAiRepository implements AiRepository {
             List<SentenceFeedback.Issue> issues = new ArrayList<>();
             for (int i = 0; i < items.length(); i++) {
                 JSONObject issue = items.getJSONObject(i);
-                if (!"SPELLING".equals(text(issue, "type"))) throw ApiClient.invalidResponse();
-                issues.add(new SentenceFeedback.Issue(text(issue, "fragment"), text(issue, "explanationVi")));
+                String type = text(issue, "type");
+                if (!List.of("SPELLING", "GRAMMAR", "WORD_USAGE").contains(type)) throw ApiClient.invalidResponse();
+                String fragment = issue.isNull("fragment") ? null : text(issue, "fragment");
+                if (!issue.has("fragment") || ("SPELLING".equals(type) && fragment == null)) {
+                    throw ApiClient.invalidResponse();
+                }
+                issues.add(new SentenceFeedback.Issue(fragment, type, text(issue, "explanationVi")));
             }
             return new SentenceFeedback(text(result, "originalSentence"), text(result, "commentVi"),
                     issues, text(result, "suggestedSentence"), text(result, "translationVi"));
